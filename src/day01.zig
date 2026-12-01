@@ -6,10 +6,10 @@ const Counter = std.AutoHashMap(u32, u32);
 const N = 3;
 
 pub fn part1(allocator: std.mem.Allocator, input: []const u8) !u32 {
-    var counter = try count_ids(allocator, input);
+    var counter = try countIds(allocator, input);
     defer counter.deinit();
 
-    const most_common = top_n_by(N, &counter, byCountDesc);
+    const most_common = topNBy(N, &counter, byCountDesc);
 
     var result: u32 = 1;
     for (0..3) |idx| {
@@ -20,10 +20,10 @@ pub fn part1(allocator: std.mem.Allocator, input: []const u8) !u32 {
 }
 
 pub fn part2(allocator: std.mem.Allocator, input: []const u8) !u32 {
-    var counter = try count_ids(allocator, input);
+    var counter = try countIds(allocator, input);
     defer counter.deinit();
 
-    const least_common = top_n_by(N, &counter, byCountAsc);
+    const least_common = topNBy(N, &counter, byCountAsc);
 
     var result: u32 = 1;
     for (0..3) |idx| {
@@ -33,7 +33,7 @@ pub fn part2(allocator: std.mem.Allocator, input: []const u8) !u32 {
     return result;
 }
 
-fn top_n_by(
+fn topNBy(
     comptime n: u32,
     counter: *const Counter,
     comptime comparator: fn (void, lhs: Pair, rhs: Pair) bool,
@@ -56,7 +56,7 @@ fn top_n_by(
     return top;
 }
 
-fn count_ids(allocator: std.mem.Allocator, input: []const u8) !Counter {
+fn countIds(allocator: std.mem.Allocator, input: []const u8) !Counter {
     const ids = try util.ints(u32, allocator, input);
     defer allocator.free(ids);
 
