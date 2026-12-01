@@ -1,4 +1,6 @@
 .zig-cache/
+zig-cache/
 zig-out/
-zig-pkg/
-*.o
+# AoC asks that puzzle inputs not be shared publicly.
+inputs/*
+!inputs/.gitkeep
