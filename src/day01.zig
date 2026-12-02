@@ -12,7 +12,7 @@ pub fn part1(allocator: std.mem.Allocator, input: []const u8) !u32 {
     const most_common = topNBy(N, &counter, byCountDesc);
 
     var result: u32 = 1;
-    for (0..3) |idx| {
+    for (0..N) |idx| {
         result *= most_common[idx].key;
     }
 
@@ -26,7 +26,7 @@ pub fn part2(allocator: std.mem.Allocator, input: []const u8) !u32 {
     const least_common = topNBy(N, &counter, byCountAsc);
 
     var result: u32 = 1;
-    for (0..3) |idx| {
+    for (0..N) |idx| {
         result *= least_common[idx].key;
     }
 
