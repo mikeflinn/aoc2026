@@ -3,7 +3,7 @@ const util = @import("util");
 
 const Tracker = struct {
     const Self = @This();
-    const Waypoints: [6]u8 = .{
+    const waypoints: [6]u8 = .{
         'r',
         'o',
         'y',
@@ -17,19 +17,19 @@ const Tracker = struct {
 
     fn step(self: *Self) void {
         self.dist += 1;
-        if (self.ptr < Waypoints.len - 1) self.ptr += 1 else self.ptr = 0;
+        if (self.ptr < waypoints.len - 1) self.ptr += 1 else self.ptr = 0;
     }
 
     fn advanceTo(self: *Self, target: u8) void {
         self.step();
-        while (Waypoints[self.ptr] != target) {
+        while (waypoints[self.ptr] != target) {
             self.step();
         }
     }
 };
 
 fn colorIndex(c: u8) !usize {
-    return std.mem.indexOfScalar(u8, &Tracker.Waypoints, c) orelse error.InvalidInput;
+    return std.mem.indexOfScalar(u8, &Tracker.waypoints, c) orelse error.InvalidInput;
 }
 
 pub fn part1(allocator: std.mem.Allocator, input: []const u8) !u64 {
@@ -48,7 +48,7 @@ pub fn part2(allocator: std.mem.Allocator, input: []const u8) !u64 {
     const trimmed = std.mem.trim(u8, input, &std.ascii.whitespace);
     var tracker: Tracker = .{};
 
-    var counts: [Tracker.Waypoints.len]u64 = @splat(0);
+    var counts: [Tracker.waypoints.len]u64 = @splat(0);
     for (trimmed) |c| counts[try colorIndex(c)] += 1;
 
     const greedy_order = "rvbgyo";
