@@ -36,10 +36,12 @@ pub fn part1(allocator: std.mem.Allocator, input: []const u8) !u64 {
     _ = allocator;
     const trimmed = std.mem.trim(u8, input, &std.ascii.whitespace);
     var tracker: Tracker = .{};
+
     for (trimmed) |instruction| {
         _ = try colorIndex(instruction);
         tracker.advanceTo(instruction);
     }
+
     return tracker.dist;
 }
 
