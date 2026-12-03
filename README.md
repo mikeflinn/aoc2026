@@ -2,8 +2,9 @@
 
 ```sh
 ./new.sh 1                    # scaffold src/day01.zig + inputs/day01.txt
-zig build test -Dday=1        # run the day's example tests
-zig build run -Dday=1         # solve with your real input
+zig build test                # example tests for every day
+zig build test -Dday=1        # just one day
+zig build run                 # solve the latest day with your real input
 zig build run -Dday=1 -Doptimize=ReleaseFast
 ```
 
