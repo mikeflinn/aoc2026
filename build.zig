@@ -13,7 +13,9 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
-    // Every day whose src/dayNN.zig exists.
+    // Every day whose src/dayNN.zig exists. Zig caches the result of this
+    // configure step, so re-run it whenever files are added to or removed from src/.
+    b.dependOnDirectoryContents(b.path("src"));
     var days: [25]u8 = undefined;
     var n_days: usize = 0;
     for (1..26) |d| {
