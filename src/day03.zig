@@ -61,19 +61,19 @@ const Grid = struct {
 
     fn countSquaresAt(self: *const Self, row: usize, col: usize) u64 {
         var count: u64 = 0;
-        for (row..self.height()) |row_idx| {
-            for (col + 1..self.width()) |col_idx| {
-                if (!self.data.items[row_idx].items[col_idx]) continue;
-                const row_manhattan = row_idx - row;
-                const col_manhattan = col_idx - col;
+        for (row..self.height()) |top_right_row| {
+            for (col + 1..self.width()) |top_right_col| {
+                if (!self.data.items[top_right_row].items[top_right_col]) continue;
+                const row_manhattan = top_right_row - row;
+                const col_manhattan = top_right_col - col;
 
                 const lower_left_row = row + col_manhattan;
-                const lower_right_row = row_idx + col_manhattan;
+                const lower_right_row = top_right_row + col_manhattan;
                 if (lower_right_row >= self.height()) continue;
 
                 if (row_manhattan > col) continue;
                 const lower_left_col = col - row_manhattan;
-                const lower_right_col = col_idx - row_manhattan;
+                const lower_right_col = top_right_col - row_manhattan;
 
                 if (!self.data.items[lower_left_row].items[lower_left_col]) continue;
                 if (!self.data.items[lower_right_row].items[lower_right_col]) continue;
