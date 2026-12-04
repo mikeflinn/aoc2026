@@ -68,7 +68,7 @@ const Grid = struct {
                 const col_manhattan = col_idx - col;
 
                 const lower_left_row = row + col_manhattan;
-                const lower_right_row = row_idx + col_manhattan; // >= lower_left_row
+                const lower_right_row = row_idx + col_manhattan;
                 if (lower_right_row >= self.height()) continue;
 
                 if (row_manhattan > col) continue;
